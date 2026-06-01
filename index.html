@@ -1,0 +1,2115 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Refinery | Rise Up Kings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold: #c9a44a;
+      --gold-light: #dfc078;
+      --gold-dark: #a07830;
+      --navy: #111111;
+      --navy-mid: #1a1a1a;
+      --navy-light: #242424;
+      --white: #FFFFFF;
+      --off-white: #f7f5f0;
+      --gray: #888888;
+      --light-gray: #dedad3;
+      --text-dark: #111111;
+      --red-accent: #C0392B;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
+
+    /* --- TYPOGRAPHY --- */
+    h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; letter-spacing: 0.02em; }
+
+    /* --- NAVBAR: COMMAND CENTER --- */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: var(--navy);
+      height: 88px;
+      display: flex;
+      align-items: center;
+      padding: 0 3rem;
+      border-bottom: 1px solid rgba(201, 164, 74, 0.15);
+      overflow: hidden;
+      transition: height 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .navbar--scrolled {
+      height: 58px;
+      border-bottom-color: rgba(201, 164, 74, 0.25);
+      box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    }
+
+    .navbar--scrolled .navbar-logo img { height: 34px; }
+    .navbar--scrolled .navbar-logo-text { font-size: 0.92rem; }
+    .navbar--scrolled .navbar-logo-sub { font-size: 0.56rem; }
+    .navbar::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(-55deg, transparent, transparent 12px, rgba(255,255,255,0.012) 12px, rgba(255,255,255,0.012) 13px);
+      pointer-events: none;
+    }
+    .navbar::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+    }
+    .navbar-corner-tr {
+      position: absolute;
+      top: 8px; right: 8px;
+      width: 14px; height: 14px;
+      border-top: 1.5px solid rgba(201, 164, 74, 0.4);
+      border-right: 1.5px solid rgba(201, 164, 74, 0.4);
+      pointer-events: none;
+    }
+    .navbar-corner-bl {
+      position: absolute;
+      bottom: 8px; left: 8px;
+      width: 14px; height: 14px;
+      border-bottom: 1.5px solid rgba(201, 164, 74, 0.2);
+      border-left: 1.5px solid rgba(201, 164, 74, 0.2);
+      pointer-events: none;
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      flex-shrink: 0;
+      position: relative;
+    }
+    .navbar-logo img { height: 48px; width: auto; transition: height 0.3s ease; }
+    .navbar-logo-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      line-height: 1.2;
+      transition: font-size 0.3s ease;
+    }
+    .navbar-logo-sub {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .navbar-divider {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(201, 164, 74, 0.5), transparent);
+      margin: 0 2rem;
+      flex-shrink: 0;
+    }
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      list-style: none;
+      flex: 1;
+      position: relative;
+    }
+    .navbar-links a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .navbar-links a:hover { color: var(--white); }
+    .navbar-links li:last-child { margin-left: auto; }
+    .navbar-links .btn-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.6rem 1.6rem;
+      border-radius: 50px;
+      transition: background 0.25s, color 0.25s, transform 0.15s, box-shadow 0.25s;
+    }
+    .navbar-links .btn-nav:hover {
+      background: var(--navy);
+      color: var(--gold);
+      box-shadow: 0 0 0 2px var(--gold), 0 4px 20px rgba(201, 164, 74, 0.2);
+      transform: scale(1.03);
+    }
+
+    /* --- HERO / PRE-EVENT SECTION --- */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('Assets/Hero BG.png') center 20% / cover no-repeat;
+    }
+
+    .hero-dim {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.42);
+    }
+
+    .hero-cards {
+      position: relative;
+      z-index: 4;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 7rem 3rem 4rem;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .hero-card {
+      background: rgba(6,6,6,0.82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 8px;
+      box-shadow: 0 32px 80px rgba(0,0,0,0.55);
+      overflow: hidden;
+    }
+
+    .hero-card-main {
+      border-left: 3px solid var(--gold);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .hero-card-content {
+      padding: 2.25rem 2.25rem 2.25rem 2rem;
+    }
+
+    .hero-kicker {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-kicker::before {
+      content: '';
+      width: 20px;
+      height: 1px;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hero h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3.5rem, 5.5vw, 6rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 0.85;
+      letter-spacing: -0.025em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero h1 .line2 { color: var(--white); display: block; }
+    .hero h1 .line3 { color: var(--gold); display: block; }
+
+    .hero-callout {
+      display: flex;
+      gap: 0.65rem;
+      align-items: center;
+      background: rgba(201,164,74,0.06);
+      border: 1px solid rgba(201,164,74,0.35);
+      border-radius: 4px;
+      padding: 0.7rem 0.9rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.77rem;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+      box-shadow: 0 0 14px rgba(201,164,74,0.12), inset 0 0 12px rgba(201,164,74,0.04);
+    }
+
+    .hero-callout strong { color: rgba(255,255,255,0.82); }
+
+    .hero-callout-badge {
+      flex-shrink: 0;
+      background: rgba(201,164,74,0.15);
+      color: var(--gold);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.18rem 0.5rem;
+      border-radius: 2px;
+      margin-top: 0.1rem;
+      white-space: nowrap;
+    }
+
+    .hero-steps { display: flex; flex-direction: column; gap: 0.4rem; }
+
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.72rem 0.75rem;
+      background: rgba(255,255,255,0.025);
+      border-radius: 5px;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .step:hover { background: rgba(255,255,255,0.045); border-color: rgba(201,164,74,0.12); }
+
+    .step-arrow {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(201,164,74,0.1);
+      border: 1px solid rgba(201,164,74,0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-arrow svg { width: 10px; height: 10px; stroke: var(--gold); stroke-width: 2.5; fill: none; }
+
+    .step-content { flex: 1; }
+
+    .step-content strong {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 0.08rem;
+    }
+
+    .step-content a {
+      display: block;
+      font-size: 0.7rem;
+      color: rgba(201,164,74,0.72);
+      text-decoration: none;
+    }
+
+    .step-content a:hover { color: var(--gold); }
+
+    .step-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: rgba(201,164,74,0.45);
+      letter-spacing: -0.02em;
+      flex-shrink: 0;
+      min-width: 2ch;
+      text-align: right;
+    }
+
+    .hero-card-video-top {
+      padding: 1.25rem 1.5rem 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-card-video-label {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+    }
+
+    .hero-card-video-badge {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid rgba(201,164,74,0.3);
+      padding: 0.18rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    .hero-video-embed {
+      margin: 0.75rem 1.5rem 0;
+      border-radius: 5px;
+      overflow: hidden;
+      position: relative;
+      padding-top: 56.25%;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+    }
+
+    .hero-video-embed iframe {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      border: none;
+    }
+
+    .hero-card-footer {
+      padding: 1.25rem 1.5rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      margin-top: 0.75rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .hero-card-footer-text {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.38);
+      line-height: 1.4;
+    }
+
+    .hero-card-footer-text strong {
+      display: block;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.85rem;
+    }
+
+    .hero-card-footer-link {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,164,74,0.3);
+      padding-bottom: 1px;
+      white-space: nowrap;
+    }
+
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .hero-countdown {
+      border-top: 2px solid var(--gold);
+      padding: 1rem 1.5rem 1.2rem;
+    }
+
+    .hcd-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 0.9rem;
+    }
+
+    .hcd-label {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.52rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hcd-label::before {
+      content: '';
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--gold);
+      flex-shrink: 0;
+    }
+
+    .hcd-event-name {
+      font-size: 0.6rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .hcd-units {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .hcd-unit {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex: 1;
+    }
+
+    .hcd-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.9rem, 2.8vw, 2.6rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 1;
+      letter-spacing: -0.02em;
+      min-width: 2ch;
+      text-align: center;
+    }
+
+    .hcd-unit-lbl {
+      font-size: 0.47rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.28);
+      margin-top: 0.3rem;
+    }
+
+    .hcd-sep {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.4rem, 2.2vw, 2rem);
+      font-weight: 700;
+      color: var(--gold);
+      padding-bottom: 1.1rem;
+      flex-shrink: 0;
+      opacity: 0.7;
+    }
+
+    /* --- GOLD DIVIDER --- */
+    .divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+    }
+
+    /* --- WELCOME SECTION --- */
+    .welcome {
+      background: var(--off-white);
+      padding: 6rem 0 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .welcome-accent {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 5px;
+      background: linear-gradient(to bottom, var(--gold), var(--gold-dark));
+    }
+
+    .welcome-watermark {
+      position: absolute;
+      top: -2rem;
+      right: -1.5rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 22rem;
+      font-weight: 700;
+      color: rgba(201,164,74,0.10);
+      line-height: 1;
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.04em;
+    }
+
+    .welcome-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3.5rem;
+      position: relative;
+    }
+
+    .welcome-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+      line-height: 0.92;
+      letter-spacing: -0.01em;
+      text-align: center;
+      padding-bottom: 1.5rem;
+      margin-bottom: 3.5rem;
+      position: relative;
+    }
+
+    .welcome-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: var(--gold);
+    }
+
+    .welcome-title .wt-gold { color: var(--gold); }
+
+    .welcome-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .welcome-greeting {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 1.1rem;
+    }
+
+    .welcome-text {
+      font-size: 1rem;
+      line-height: 1.9;
+      color: #4a5568;
+      margin-bottom: 2rem;
+    }
+
+    .welcome-text strong { color: var(--navy); font-weight: 700; }
+
+    .welcome-alert {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      padding: 1.1rem 1.35rem;
+      background: rgba(201,164,74,0.09);
+      border-left: 3px solid var(--gold-dark);
+      font-size: 0.95rem;
+      color: #4a5568;
+      line-height: 1.65;
+      margin-bottom: 2rem;
+    }
+
+    .welcome-alert-icon { color: var(--gold-dark); margin-top: 0.05rem; flex-shrink: 0; font-size: 1.05rem; }
+
+    .welcome-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.95rem 2.25rem;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s;
+    }
+
+    .welcome-cta:hover { background: var(--gold-light); }
+
+    .welcome-right {
+      background: var(--white);
+      border-radius: 8px;
+      border: 1px solid rgba(0,0,0,0.08);
+      padding: 0.5rem 2rem;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+
+    .welcome-info-row {
+      padding: 1.5rem 0;
+      border-bottom: 1px solid #ebebeb;
+    }
+
+    .welcome-info-row:last-child { border-bottom: none; }
+
+    .welcome-info-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .welcome-info-val {
+      font-size: 0.97rem;
+      color: #2d3748;
+      line-height: 1.75;
+    }
+
+    .welcome-info-val a { color: var(--gold-dark); font-weight: 600; text-decoration: none; }
+    .welcome-info-val strong { color: var(--navy); font-weight: 700; }
+
+    .welcome-pack-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.1rem 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .welcome-pack-item {
+      font-size: 0.92rem;
+      color: #374151;
+      padding: 0.22rem 0;
+    }
+
+    .welcome-values-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem 1.5rem;
+      margin-top: 0.5rem;
+    }
+
+    .welcome-val { display: flex; flex-direction: column; }
+
+    .welcome-val-n {
+      font-family: 'Oswald', sans-serif;
+      font-weight: 700;
+      color: var(--navy);
+      font-size: 1rem;
+    }
+
+    .welcome-val-d {
+      font-size: 0.82rem;
+      color: #6b7280;
+    }
+
+    @media (max-width: 900px) {
+      .welcome-layout { grid-template-columns: 1fr; gap: 2.5rem; }
+      .welcome-inner { padding: 0 1.5rem; }
+      .welcome-title { font-size: clamp(2.5rem, 8vw, 4rem); margin-bottom: 2.5rem; }
+      .welcome-watermark { font-size: 14rem; top: -1rem; right: -1rem; }
+    }
+
+    /* Shared section utilities */
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-dark);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--navy);
+    }
+
+    .section-line {
+      width: 60px;
+      height: 3px;
+      background: var(--gold);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--navy);
+      padding: 0.75rem 2rem;
+      border-radius: 5px;
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    /* --- COURSE SECTION --- */
+    .courses {
+      background: var(--navy-mid);
+      padding: 5rem 0 5.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .courses::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -52deg,
+        transparent,
+        transparent 22px,
+        rgba(255,255,255,0.022) 22px,
+        rgba(255,255,255,0.022) 23px
+      );
+      pointer-events: none;
+    }
+    .courses::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(201,164,74,0.06) 0%, transparent 18%),
+        linear-gradient(to left,  rgba(201,164,74,0.03) 0%, transparent 12%);
+      pointer-events: none;
+    }
+
+    .courses .section-header { max-width: 1200px; margin: 0 auto 3rem; padding: 0 3rem; position: relative; z-index: 1; }
+    .courses .section-title { color: var(--white); }
+    .courses .section-label { color: var(--gold); }
+
+    .course-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 3rem;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 3rem;
+      align-items: start;
+      position: relative;
+      z-index: 1;
+    }
+
+    .course-featured {
+      background: #0d0d0d;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid rgba(201,164,74,0.2);
+    }
+
+    .course-feat-thumb {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: linear-gradient(135deg, #1a1500, #201800);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .course-feat-thumb svg { width: 56px; height: 56px; opacity: 0.4; }
+
+    .course-feat-num {
+      position: absolute;
+      right: 1.5rem;
+      bottom: 1rem;
+      font-family: 'Oswald', sans-serif;
+      font-size: 8rem;
+      font-weight: 700;
+      color: rgba(201,164,74,0.12);
+      line-height: 1;
+      pointer-events: none;
+      letter-spacing: -0.03em;
+    }
+
+    .course-feat-body { padding: 1.5rem 1.75rem; }
+
+    .course-feat-label {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .course-feat-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+
+    .course-feat-desc {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .course-list {
+      display: flex;
+      flex-direction: column;
+      max-height: 520px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(201,164,74,0.25) transparent;
+    }
+
+    .course-list::-webkit-scrollbar { width: 3px; }
+    .course-list::-webkit-scrollbar-thumb { background: rgba(201,164,74,0.3); border-radius: 2px; }
+
+    .course-list-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.15s;
+    }
+
+    .course-list-item:hover { background: rgba(255,255,255,0.04); }
+    .course-list-item.active { background: rgba(201,164,74,0.07); border-color: transparent; }
+
+    .cli-num {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: rgba(201,164,74,0.3);
+      min-width: 2.5rem;
+      line-height: 1;
+    }
+
+    .course-list-item.active .cli-num { color: var(--gold); }
+
+    .cli-thumb {
+      width: 72px;
+      height: 40px;
+      border-radius: 4px;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #0d0d0d, #1a1a1a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .cli-thumb svg { width: 16px; height: 16px; opacity: 0.3; }
+    .course-list-item.active .cli-thumb { border-color: rgba(201,164,74,0.3); }
+    .course-list-item.active .cli-thumb svg { opacity: 0.6; }
+
+    .cli-info { flex: 1; min-width: 0; }
+
+    .cli-label {
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(201,164,74,0.5);
+      margin-bottom: 0.15rem;
+    }
+
+    .course-list-item.active .cli-label { color: var(--gold); }
+
+    .cli-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.65);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .course-list-item.active .cli-name { color: var(--white); }
+
+    /* ── Duration badge ── */
+    .cli-duration {
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.22);
+      flex-shrink: 0;
+    }
+    .course-list-item.active .cli-duration { color: rgba(201,164,74,0.45); }
+
+    /* ── List wrapper with header ── */
+    .course-list-wrap {
+      background: #0d0d0d;
+      border: 1px solid rgba(201,164,74,0.15);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .course-list-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      flex-shrink: 0;
+    }
+    .clh-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+    }
+    .clh-badge {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.58rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.15rem 0.5rem;
+      border-radius: 2px;
+    }
+
+    /* ── Play button ── */
+    .course-play-btn {
+      width: 64px;
+      height: 64px;
+      border: 2px solid rgba(255,255,255,0.25);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      z-index: 1;
+      background: rgba(0,0,0,0.35);
+      transition: border-color 0.25s, background 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .course-play-btn::after {
+      content: '';
+      position: absolute;
+      inset: -9px;
+      border-radius: 50%;
+      border: 1px solid rgba(201,164,74,0.2);
+      opacity: 0;
+      transition: opacity 0.25s;
+    }
+    .course-play-btn:hover {
+      border-color: var(--gold);
+      background: rgba(201,164,74,0.1);
+      transform: scale(1.08);
+      box-shadow: 0 0 28px rgba(201,164,74,0.18);
+    }
+    .course-play-btn:hover::after { opacity: 1; }
+    .course-play-btn svg { width: 18px; height: 18px; fill: rgba(255,255,255,0.82); margin-left: 3px; }
+
+    /* ── Thumb radial glow ── */
+    .course-feat-thumb::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 38% 55%, rgba(201,164,74,0.09) 0%, transparent 62%);
+      pointer-events: none;
+    }
+
+    /* ── Gold top accent on featured card ── */
+    .course-featured { border-top: 2px solid var(--gold) !important; }
+
+    /* ── Footer with prev/next + CTA ── */
+    .course-feat-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1rem 1.75rem;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      gap: 1rem;
+    }
+    .course-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .course-nav-btn {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .course-nav-btn:hover:not(:disabled) { border-color: rgba(201,164,74,0.4); background: rgba(201,164,74,0.06); }
+    .course-nav-btn:disabled { opacity: 0.25; cursor: default; pointer-events: none; }
+    .course-nav-btn svg { width: 10px; height: 10px; stroke: rgba(255,255,255,0.65); fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .course-nav-counter {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: rgba(255,255,255,0.28);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .course-nav-counter em { font-style: normal; color: var(--gold); }
+    .course-feat-cta {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 0.5rem 1.1rem;
+      border-radius: 3px;
+      text-decoration: none;
+      transition: background 0.15s;
+      flex-shrink: 0;
+    }
+    .course-feat-cta:hover { background: var(--gold-light); }
+
+    @media (max-width: 900px) {
+      .course-layout { grid-template-columns: 1fr; gap: 2rem; padding: 0 1.5rem; }
+      .courses .section-header { padding: 0 1.5rem; }
+      .course-list { max-height: none; }
+    }
+
+    /* --- FAQ SECTION --- */
+    .faq {
+      background: #fff;
+      padding: 7rem 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .faq-watermark {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      font-family: 'Oswald', sans-serif; font-size: clamp(14rem, 35vw, 28rem);
+      font-weight: 700; color: rgba(201,164,74,0.045); line-height: 1;
+      pointer-events: none; user-select: none; white-space: nowrap; letter-spacing: -0.02em;
+    }
+    .faq-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; }
+    .faq .section-title { color: var(--navy); }
+    .faq-list { max-width: 820px; margin: 0 auto; }
+    .faq-item {
+      position: relative;
+      border-bottom: 1px solid rgba(0,0,0,0.08);
+    }
+    .faq-item::after {
+      content: '; position: absolute; bottom: -1px; left: 0;
+      height: 2px; width: 0; background: var(--gold);
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open::after { width: 100%; }
+    .faq-question {
+      width: 100%; text-align: left; background: none; border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding: 1.3rem 0; font-family: 'Inter', sans-serif; font-size: 0.95rem;
+      font-weight: 500; color: var(--navy); transition: color 0.2s;
+    }
+    .faq-question:hover { color: var(--gold-dark); }
+    .faq-item.open .faq-question { color: var(--gold-dark); font-weight: 600; }
+    .faq-icon {
+      flex-shrink: 0; width: 30px; height: 30px; border: 1.5px solid rgba(0,0,0,0.1);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); background: none;
+    }
+    .faq-item.open .faq-icon { background: var(--gold); border-color: var(--gold); transform: rotate(45deg); }
+    .faq-icon svg { width: 12px; height: 12px; stroke: #aaa; stroke-width: 2; }
+    .faq-item.open .faq-icon svg { stroke: #fff; }
+    .faq-answer {
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .faq-item.open .faq-answer { max-height: 600px; }
+    .faq-answer-inner {
+      padding: 0 0 1.5rem; font-size: 0.88rem; line-height: 1.85; color: #666; max-width: 680px;
+    }
+
+    /* --- CTA SECTION --- */
+    .cta-section {
+      background: #0f0f0f;
+      padding: 7rem 2rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        -52deg, transparent, transparent 22px,
+        rgba(255,255,255,0.015) 22px, rgba(255,255,255,0.015) 23px
+      );
+      pointer-events: none;
+    }
+    .cta-section::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 55% 70% at 50% 100%, rgba(201,164,74,0.07) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .cta-section-card {
+      position: relative;
+      z-index: 1;
+      max-width: 720px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(201,164,74,0.18);
+      border-top: 2px solid var(--gold);
+      border-radius: 12px;
+      padding: 3.5rem 3rem;
+    }
+    .cta-section .sup-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 0.75rem;
+    }
+    .cta-section h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+    .cta-section p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px;
+      margin: 0 auto 2.25rem;
+      line-height: 1.75;
+    }
+    .cta-section p a { color: var(--gold); font-weight: 600; text-decoration: none; }
+    .cta-section .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+    .cta-section .btn-primary {
+      position: relative;
+      font-size: 0.95rem;
+      padding: 0.85rem 2.2rem;
+      background: var(--gold);
+      color: var(--navy);
+      border-radius: 4px;
+    }
+    .cta-section .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+    .cta-section .btn-outline {
+      color: var(--white);
+      border-color: rgba(255,255,255,0.25);
+    }
+    .cta-section .btn-outline:hover { border-color: rgba(255,255,255,0.6); color: var(--white); }
+
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--white);
+      padding: 0.75rem 2rem;
+      border-radius: 5px;
+      border: 2px solid rgba(255,255,255,0.25);
+      font-family: 'Oswald', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-decoration: none;
+      transition: border-color 0.2s, color 0.2s;
+      margin-left: 1rem;
+    }
+
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* --- FOOTER --- */
+    footer {
+      background: #0a0a0a;
+      padding: 3rem 2rem 2rem;
+      border-top: 1px solid rgba(201, 164, 74,0.15);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-top {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand p {
+      font-size: 0.85rem;
+      line-height: 1.7;
+      color: var(--gray);
+      margin-top: 0.75rem;
+      max-width: 320px;
+    }
+
+    .footer-brand .logo-text {
+      font-family: 'Oswald', sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .footer-brand .logo-text span { color: var(--gold); }
+
+    .footer-col h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer-col ul a {
+      font-size: 0.85rem;
+      color: var(--gray);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--white); }
+
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.3);
+    }
+
+    .footer-bottom a { color: rgba(255,255,255,0.4); text-decoration: none; }
+    .footer-bottom a:hover { color: var(--gold); }
+
+    /* --- RESPONSIVE --- */
+
+    /* --- NAVBAR MOBILE --- */
+    .navbar-hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5px;
+      margin-left: auto;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      z-index: 10;
+      position: relative;
+    }
+
+    .navbar-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--gold);
+      border-radius: 2px;
+      transition: transform 0.3s ease, opacity 0.2s ease, width 0.3s ease;
+      transform-origin: center;
+    }
+
+    .navbar-hamburger span:nth-child(2) { width: 16px; }
+
+    .navbar-hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); width: 24px; }
+    .navbar-hamburger.open span:nth-child(2) { opacity: 0; }
+    .navbar-hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    @media (max-width: 768px) {
+      .navbar {
+        height: 68px;
+        padding: 0 1.5rem;
+        justify-content: space-between;
+      }
+      .navbar-divider { display: none; }
+      .navbar-hamburger { display: flex; }
+
+      .navbar-links {
+        position: fixed;
+        top: 68px;
+        left: 0; right: 0;
+        background: var(--navy);
+        border-top: 1px solid rgba(201, 164, 74, 0.15);
+        border-bottom: 3px solid var(--gold);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 0;
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease, padding 0.3s ease, top 0.3s ease;
+        z-index: 999;
+      }
+
+      .navbar-links.open {
+        max-height: 400px;
+        padding: 0.5rem 0;
+      }
+
+      .navbar-links li { width: 100%; }
+      .navbar-links li:last-child { margin-left: 0; }
+
+      .navbar-links a {
+        display: block;
+        padding: 0.9rem 1.5rem;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255,255,255,0.05);
+        color: rgba(255,255,255,0.7);
+      }
+
+      .navbar-links a:hover { background: rgba(201, 164, 74, 0.06); color: var(--white); }
+
+      .navbar-links .btn-nav {
+        margin: 0.75rem 1.5rem;
+        border-radius: 50px;
+        justify-content: center;
+        width: calc(100% - 3rem);
+      }
+
+      .navbar-logo-text { font-size: 0.95rem; }
+      .navbar-logo-sub { font-size: 0.58rem; }
+      .navbar-logo img { height: 38px; }
+      .navbar-corner-tr, .navbar-corner-bl { display: none; }
+
+      .navbar--scrolled { height: 50px; }
+      .navbar--scrolled .navbar-links { top: 50px; }
+      .navbar--scrolled .navbar-logo img { height: 28px; }
+    }
+
+    @media (max-width: 900px) {
+      .hero-cards { grid-template-columns: 1fr; padding: 6rem 1.5rem 3rem; }
+      .hero-right-col { gap: 0.75rem; }
+      .welcome-grid { grid-template-columns: 1fr; }
+      .course-grid { grid-template-columns: repeat(2, 1fr); }
+      .course-toc-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      /* Hero — compact Option A */
+      .hero { min-height: auto; }
+      .hero-cards { padding: 4rem 1.25rem 2rem; gap: 0.85rem; }
+      .hero-card-content { padding: 1.4rem 1.2rem 1.4rem 1.1rem; }
+      .hero h1 { font-size: 3rem; margin-bottom: 0.9rem; }
+      .hero-callout { padding: 0.6rem 0.8rem; margin-bottom: 0.85rem; font-size: 0.74rem; }
+      .step { padding: 0.6rem 0.65rem; }
+      .step-content strong { font-size: 0.8rem; }
+      .step-content a { font-size: 0.67rem; }
+      /* Hide video card on mobile */
+      .hero-right-col > .hero-card:not(.hero-countdown) { display: none; }
+      /* Tighten countdown */
+      .hero-countdown { padding: 0.8rem 1.1rem 0.9rem; }
+      .hcd-num { font-size: 1.8rem; }
+
+      /* Welcome — compact Option A */
+      .welcome { padding: 3.5rem 0 3rem; }
+      .welcome-inner { padding: 0 1.25rem; }
+      .welcome-title { font-size: 2.6rem; margin-bottom: 1.75rem; padding-bottom: 1rem; }
+      .welcome-watermark { display: none; }
+      .welcome-layout { gap: 1.75rem; }
+      .welcome-greeting { font-size: 1.1rem; margin-bottom: 0.75rem; }
+      .welcome-text { font-size: 0.92rem; line-height: 1.85; margin-bottom: 1.1rem; }
+      .welcome-alert { padding: 0.8rem 1rem; font-size: 0.87rem; margin-bottom: 1.1rem; }
+      .welcome-cta { display: block; text-align: center; padding: 0.85rem 1.5rem; }
+      .welcome-right { padding: 0 1.1rem; }
+      .welcome-info-row { padding: 1rem 0; }
+      .welcome-info-val { font-size: 0.88rem; }
+      .welcome-pack-item { font-size: 0.84rem; }
+
+      /* Courses — compact Option A */
+      .courses { padding: 3rem 0 3.5rem; }
+      .courses .section-header { padding: 0 1.25rem; margin-bottom: 1.75rem; }
+      .course-layout { padding: 0 1.25rem; gap: 1.25rem; }
+      /* Featured card — tightened */
+      .course-feat-body { padding: 1rem 1.1rem; }
+      .course-feat-title { font-size: 1.3rem; margin-bottom: 0.4rem; }
+      .course-feat-desc { font-size: 0.84rem; }
+      .course-feat-footer { padding: 0.75rem 1.1rem; }
+      .course-feat-num { font-size: 5rem; right: 0.85rem; bottom: 0.5rem; }
+      /* List — hide thumbnails, tighten rows */
+      .cli-thumb { display: none; }
+      .course-list-item { padding: 0.7rem 0.9rem; gap: 0.75rem; }
+      .cli-num { font-size: 1.1rem; min-width: 2rem; }
+
+      /* CTA — compact Option B (borderless flush) */
+      .cta-section { padding: 3.5rem 1.5rem; }
+      .cta-section-card { background: transparent; border: none; border-radius: 0; padding: 0; }
+      .cta-section h2 { font-size: 1.85rem; margin-bottom: 0.5rem; }
+      .cta-section h2::after { content: ''; display: block; width: 36px; height: 2px; background: var(--gold); margin: 0.5rem auto 0; }
+      .cta-section p { font-size: 0.87rem; margin-bottom: 1.5rem; }
+      .cta-section .cta-btns { flex-direction: column; gap: 0.65rem; }
+      .cta-section .btn-primary { display: block; padding: 0.85rem; font-size: 0.9rem; }
+      .cta-section .btn-outline { display: block; margin-left: 0; padding: 0.75rem; font-size: 0.82rem; border-width: 1.5px; }
+
+      /* FAQ — compact Option A (tightened, header centered) */
+      .faq { padding: 3rem 1.25rem; }
+      .faq-watermark { display: none; }
+      .faq .section-header { text-align: center; }
+      .faq .section-line { margin: 0 auto; }
+      .faq-question { padding: 1rem 0; font-size: 0.88rem; gap: 1rem; }
+      .faq-icon { width: 24px; height: 24px; }
+      .faq-icon svg { width: 10px; height: 10px; }
+      .faq-answer-inner { font-size: 0.83rem; padding-bottom: 1rem; }
+
+      /* Footer — centered single column */
+      footer { padding: 2.5rem 1.25rem 1.75rem; }
+      .footer-top { grid-template-columns: 1fr; gap: 1.75rem; }
+      .footer-brand { text-align: center; }
+      .footer-brand p { max-width: none; }
+      .footer-col { text-align: center; }
+      .footer-col ul { align-items: center; }
+      .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+    }
+
+    @media (max-width: 600px) {
+      .course-grid { grid-template-columns: 1fr; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+      .navbar-logo-text { display: none; }
+      .btn-outline { margin-left: 0; margin-top: 0.75rem; display: block; }
+    }
+
+    /* --- SCROLL ANIMATIONS --- */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- === NAVBAR ===  -->
+  <nav class="navbar">
+    <div class="navbar-corner-tr"></div>
+    <div class="navbar-corner-bl"></div>
+    <a href="#" class="navbar-logo">
+      <img src="Assets/RUK LOGO.png" alt="Rise Up Kings" />
+      <div>
+        <div class="navbar-logo-text">Rise Up Kings</div>
+        <div class="navbar-logo-sub">The Refinery</div>
+      </div>
+    </a>
+    <div class="navbar-divider"></div>
+    <button class="navbar-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-links" id="navbar-links">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Events</a></li>
+      <li><a href="#">Case Studies</a></li>
+      <li><a href="#">Podcast</a></li>
+      <li>
+        <a href="#" class="btn-nav">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="6.5" cy="6.5" r="2" fill="currentColor"/>
+          </svg>
+          Log In
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!--  HERO â€” PRE-EVENT TRAINING  -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-dim"></div>
+
+    <div class="hero-cards">
+      <div class="hero-card hero-card-main">
+        <div class="hero-card-content">
+          <div class="hero-kicker">Complete Before Arriving</div>
+          <h1>
+            <span class="line2">The</span>
+            <span class="line3">Groundwork</span>
+          </h1>
+          <div class="hero-callout">
+            <span class="hero-callout-badge">Required</span>
+            <span>Complete all steps below before attending The Refinery.</span>
+          </div>
+          <div class="hero-steps">
+            <div class="step">
+              <div class="step-arrow"><svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg></div>
+              <div class="step-content">
+                <strong>Read the Welcome Message</strong>
+                <a href="#welcome">Click Here to Read the Welcome Message &rarr;</a>
+              </div>
+              <div class="step-num">01</div>
+            </div>
+            <div class="step">
+              <div class="step-arrow"><svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg></div>
+              <div class="step-content">
+                <strong>Complete Your Intake Form</strong>
+                <a href="#">Click Here to Complete the Intake Form &rarr;</a>
+              </div>
+              <div class="step-num">02</div>
+            </div>
+            <div class="step">
+              <div class="step-arrow"><svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg></div>
+              <div class="step-content">
+                <strong>Book Your Discounted Room</strong>
+                <a href="#">Click Here to Book Your Hotel Room &rarr;</a>
+              </div>
+              <div class="step-num">03</div>
+            </div>
+            <div class="step">
+              <div class="step-arrow"><svg viewBox="0 0 10 10"><polyline points="3,2 7,5 3,8"/></svg></div>
+              <div class="step-content">
+                <strong>Watch the Groundwork Series</strong>
+                <a href="#courses">Click Here to Start Watching &rarr;</a>
+              </div>
+              <div class="step-num">04</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-right-col">
+        <div class="hero-card">
+          <div class="hero-card-video-top">
+            <span class="hero-card-video-label">Start Here</span>
+            <span class="hero-card-video-badge">Watch Now</span>
+          </div>
+          <div class="hero-video-embed">
+            <iframe
+              src="https://player.vimeo.com/video/524381403?h=3991ab3134&badge=0&autopause=0&player_id=0&app_id=58479"
+              frameborder="0"
+              allow="autoplay; fullscreen; picture-in-picture"
+              allowfullscreen
+              title="Rise Up Kings - 4 Pillars">
+            </iframe>
+          </div>
+          <div class="hero-card-footer">
+            <div class="hero-card-footer-text">
+              <strong>The Groundwork</strong>
+              Start your pre-event training here
+            </div>
+            <a href="#courses" class="hero-card-footer-link">View All Videos &rarr;</a>
+          </div>
+        </div>
+        <div class="hero-card hero-countdown">
+          <div class="hcd-header">
+            <span class="hcd-label">Countdown to The Refinery</span>
+            <span class="hcd-event-name">The Refinery - Rise Up Kings</span>
+          </div>
+          <div class="hcd-units">
+            <div class="hcd-unit"><span class="hcd-num" id="cd-days">00</span><span class="hcd-unit-lbl">Days</span></div>
+            <div class="hcd-sep">:</div>
+            <div class="hcd-unit"><span class="hcd-num" id="cd-hours">00</span><span class="hcd-unit-lbl">Hours</span></div>
+            <div class="hcd-sep">:</div>
+            <div class="hcd-unit"><span class="hcd-num" id="cd-mins">00</span><span class="hcd-unit-lbl">Minutes</span></div>
+            <div class="hcd-sep">:</div>
+            <div class="hcd-unit"><span class="hcd-num" id="cd-secs">00</span><span class="hcd-unit-lbl">Seconds</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- WELCOME TO THE REFINERY -->
+  <section class="welcome" id="welcome">
+    <div class="welcome-accent"></div>
+    <div class="welcome-watermark">RUK</div>
+    <div class="welcome-inner">
+
+      <h2 class="welcome-title">Welcome to<br><span class="wt-gold">The Refinery</span></h2>
+
+      <div class="welcome-layout">
+        <!-- LEFT: Letter -->
+        <div class="welcome-letter reveal">
+          <p class="welcome-greeting">[First Name],</p>
+          <p class="welcome-text">
+            You are about to embark on a journey unlike anything you have ever been on before. This was designed to help you gain clarity &amp; power to create a life of Liberty, Abundance and Purpose. Start thinking of big goals you want to accomplish. This experience will not be easy. <strong>IT WILL REQUIRE ALL OF YOU.</strong> This is a group of high achievers who will hold you to a higher standard.
+          </p>
+          <div class="welcome-alert">
+            <span class="welcome-alert-icon">&#9888;</span>
+            <span>Ready for pick up in the hotel lobby at <strong>9AM Tuesday</strong> - we will not wait for anyone. Eat prior to pick up.</span>
+          </div>
+          <a href="#" class="welcome-cta">Complete Intake Form &rarr;</a>
+        </div>
+
+        <!-- RIGHT: Info rows -->
+        <div class="welcome-right reveal">
+          <div class="welcome-info-row">
+            <div class="welcome-info-label">Event Dates</div>
+            <div class="welcome-info-val">
+              <strong>[Event Registration Date]</strong><br>
+              Starts 9AM Tuesday, Ends 4PM Friday<br>
+              Check into the hotel early Tuesday morning
+            </div>
+          </div>
+
+          <div class="welcome-info-row">
+            <div class="welcome-info-label">Hotel &amp; Travel</div>
+            <div class="welcome-info-val">
+              You must stay at the event hotel during event dates (even if local).<br>
+              <a href="#">Book Your Discounted Room &rarr;</a>
+            </div>
+          </div>
+
+          <div class="welcome-info-row">
+            <div class="welcome-info-label">Packing List</div>
+            <div class="welcome-info-val">
+              <div class="welcome-pack-cols">
+                <div class="welcome-pack-item">Black Socks &times;4</div>
+                <div class="welcome-pack-item">Black Shorts &times;3</div>
+                <div class="welcome-pack-item">Workout Shoes &times;2</div>
+                <div class="welcome-pack-item">Black T-Shirt &times;1</div>
+                <div class="welcome-pack-item">Black Suit &times;1</div>
+                <div class="welcome-pack-item">Black Tie &times;1</div>
+                <div class="welcome-pack-item">Dress Shoes &times;1</div>
+                <div class="welcome-pack-item">White Dress Shirt</div>
+                <div class="welcome-pack-item">Casual Attire</div>
+                <div class="welcome-pack-item">Laptop (charged)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="welcome-info-row">
+            <div class="welcome-info-label">King&rsquo;s Values</div>
+            <div class="welcome-info-val">
+              <div class="welcome-values-grid">
+                <div class="welcome-val"><span class="welcome-val-n">Faith</span><span class="welcome-val-d">Lifelong service to God</span></div>
+                <div class="welcome-val"><span class="welcome-val-n">Truth</span><span class="welcome-val-d">Tell the truth</span></div>
+                <div class="welcome-val"><span class="welcome-val-n">Courage</span><span class="welcome-val-d">Do the hard thing</span></div>
+                <div class="welcome-val"><span class="welcome-val-n">Responsibility</span><span class="welcome-val-d">You are always responsible</span></div>
+                <div class="welcome-val"><span class="welcome-val-n">Growth</span><span class="welcome-val-d">Constant Expansion</span></div>
+                <div class="welcome-val"><span class="welcome-val-n">Heart</span><span class="welcome-val-d">Give all of yourself</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!--  11-VIDEO COURSE SERIES  -->
+  <section class="courses" id="courses">
+    <div class="section-header reveal">
+      <span class="section-label">Required Viewing</span>
+      <h2 class="section-title">11-Video RUK Series</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="course-layout reveal">
+      <!-- Featured lesson panel -->
+      <div class="course-featured">
+        <div class="course-feat-thumb">
+          <div class="course-play-btn">
+            <svg viewBox="0 0 10 10"><polygon points="2,1 9,5 2,9"/></svg>
+          </div>
+          <span class="course-feat-num" id="featNum">01</span>
+        </div>
+        <div class="course-feat-body">
+          <div class="course-feat-label" id="featLabel">Start Here - Lesson 1</div>
+          <div class="course-feat-title" id="featTitle">The 4 Pillars</div>
+          <div class="course-feat-desc" id="featDesc">There are 4 Key Pillars that support your kingdom. Learn how to go all out without losing balance in your life. This is the foundation for everything that follows at The Refinery.</div>
+        </div>
+        <div class="course-feat-footer">
+          <div class="course-nav">
+            <button class="course-nav-btn" id="coursePrev" disabled>
+              <svg viewBox="0 0 10 10"><polyline points="7,1 3,5 7,9"/></svg>
+            </button>
+            <span class="course-nav-counter"><em id="navCurrent">1</em> of 11</span>
+            <button class="course-nav-btn" id="courseNext">
+              <svg viewBox="0 0 10 10"><polyline points="3,1 7,5 3,9"/></svg>
+            </button>
+          </div>
+          <a href="#" class="course-feat-cta">Watch Now</a>
+        </div>
+      </div>
+
+      <!-- Lesson list -->
+      <div class="course-list-wrap">
+      <div class="course-list-head">
+        <span class="clh-title">All Lessons</span>
+        <span class="clh-badge">11 Lessons</span>
+      </div>
+      <div class="course-list">
+        <div class="course-list-item active" data-index="0">
+          <span class="cli-num">01</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Start Here</div><div class="cli-name">The 4 Pillars</div></div>
+          <span class="cli-duration">38 min</span>
+        </div>
+        <div class="course-list-item" data-index="1">
+          <span class="cli-num">02</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 2</div><div class="cli-name">Capacity</div></div>
+          <span class="cli-duration">24 min</span>
+        </div>
+        <div class="course-list-item" data-index="2">
+          <span class="cli-num">03</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 3</div><div class="cli-name">Habits</div></div>
+          <span class="cli-duration">31 min</span>
+        </div>
+        <div class="course-list-item" data-index="3">
+          <span class="cli-num">04</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 4</div><div class="cli-name">Kingdom Wealth</div></div>
+          <span class="cli-duration">42 min</span>
+        </div>
+        <div class="course-list-item" data-index="4">
+          <span class="cli-num">05</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 5</div><div class="cli-name">6 Keys</div></div>
+          <span class="cli-duration">27 min</span>
+        </div>
+        <div class="course-list-item" data-index="5">
+          <span class="cli-num">06</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 6</div><div class="cli-name">The 2 Day CEO</div></div>
+          <span class="cli-duration">35 min</span>
+        </div>
+        <div class="course-list-item" data-index="6">
+          <span class="cli-num">07</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 7</div><div class="cli-name">Journaling</div></div>
+          <span class="cli-duration">19 min</span>
+        </div>
+        <div class="course-list-item" data-index="7">
+          <span class="cli-num">08</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 8</div><div class="cli-name">RUK Pillar of Faith</div></div>
+          <span class="cli-duration">44 min</span>
+        </div>
+        <div class="course-list-item" data-index="8">
+          <span class="cli-num">09</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 9</div><div class="cli-name">RUK Pillar of Family</div></div>
+          <span class="cli-duration">39 min</span>
+        </div>
+        <div class="course-list-item" data-index="9">
+          <span class="cli-num">10</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 10</div><div class="cli-name">RUK Pillar of Fitness</div></div>
+          <span class="cli-duration">28 min</span>
+        </div>
+        <div class="course-list-item" data-index="10">
+          <span class="cli-num">11</span>
+          <div class="cli-thumb"><svg viewBox="0 0 24 24" fill="none"><polygon points="10,8 18,12 10,16" fill="white"/></svg></div>
+          <div class="cli-info"><div class="cli-label">Lesson 11</div><div class="cli-name">RUK Pillar of Finance</div></div>
+          <span class="cli-duration">46 min</span>
+        </div>
+      </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- === CTA ===  -->
+  <div style="height:1px;background:linear-gradient(to right,transparent,rgba(201,164,74,0.25),transparent)"></div>
+  <section class="cta-section">
+    <div class="cta-section-card reveal">
+      <span class="sup-label">Still Have Questions?</span>
+      <h2>Have Questions About the Event?</h2>
+      <p>
+        Please refer to your welcome email and read it thoroughly. It contains all the information you need to prepare. You can also contact us at <a href="mailto:support@riseupkings.com">support@riseupkings.com</a>
+      </p>
+      <div class="cta-btns">
+        <a href="mailto:support@riseupkings.com" class="btn-primary">Contact Us</a>
+        <a href="#faq" class="btn-outline">View FAQ</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- === FAQ ===  -->
+  <section class="faq" id="faq">
+    <div class="faq-watermark">FAQ</div>
+    <div class="faq-inner">
+    <div class="section-header reveal">
+      <span class="section-label">Need Answers?</span>
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="faq-list reveal">
+      <div class="faq-item">
+        <button class="faq-question">
+          Where is the event?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">The event location details will be provided in your welcome email and intake confirmation. Please check your email after completing registration.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Why is this event only for business owners?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">The Refinery is designed specifically for men who operate businesses because the curriculum focuses on the unique challenges and responsibilities that come with leadership, ownership, and building a kingdom-aligned enterprise.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What physical shape do I need to be in to attend?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">You will be physically challenged at this event. You don't need to be an athlete, but you should be prepared to push yourself. Come ready to be uncomfortable â€” that's where growth happens.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What does the event consist of?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">The Refinery includes physical training, business workshops, faith-based sessions, deep personal development work, brotherhood, and the 2-Day CEO intensive. Every aspect is designed to refine you as a man, a leader, and a business owner.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Why is this only for men of faith?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Rise Up Kings is built on the foundation that Faith is the first pillar of a king's life. The entire framework is built from a biblical worldview and operates from that foundation.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What do we believe when it comes to faith?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">We are a non-denominational organization. We believe in Jesus Christ as Lord and Savior, the authority of Scripture, and that every man is called to lead his family, business, and community with faith at the center.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Are most of the people coming to this event local?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">No â€” men travel from across the country and internationally to attend The Refinery. The brotherhood built here spans all 50 states and beyond.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What happens after the event?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">After The Refinery, you will have the opportunity to continue your growth inside the Rise Up Kings community, continue with ongoing coaching, and maintain the brotherhood connections built at the event.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Do I have to stay at the hotel?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Yes. All attendees are required to stay at the designated hotel â€” even if you live locally. This is a critical part of the immersive experience and brotherhood formed at the event.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What will I personally walk away with?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">You will walk away with a clear vision for your life and business, a proven operating system to execute on it, a brotherhood of high-caliber men, and an unshakeable identity as a King.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          What's included in the cost?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Your event ticket covers all sessions, workshops, meals during the event, and materials. Hotel and travel are separate. The discounted room rate is available when you text "Hotel Booked" to (949) 328-5543.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          Who is Skylar Lewis?
+          <span class="faq-icon"><svg viewBox="0 0 12 12" fill="none"><line x1="6" y1="1" x2="6" y2="11"/><line x1="1" y1="6" x2="11" y2="6"/></svg></span>
+        </button>
+        <div class="faq-answer"><div class="faq-answer-inner">Skylar Lewis is the founder of Rise Up Kings. He is a husband, father, business owner, and men's leadership coach who built RUK to help men of faith build lives of Liberty, Abundance, and Purpose.</div></div>
+      </div>
+    </div>
+    </div><!-- /faq-inner -->
+  </section>
+
+  <!-- === FOOTER ===  -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-text">Rise Up <span>Kings</span></div>
+          <p>Helping men of faith build lives of Liberty, Abundance, and Purpose through the Refinery experience and ongoing brotherhood.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Events</a></li>
+            <li><a href="#">Case Studies</a></li>
+            <li><a href="#">Podcast</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="mailto:support@riseupkings.com">support@riseupkings.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <strong>RISEUPKINGS</strong> - All Rights Reserved</span>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- === SCRIPTS ===  -->
+  <script>
+
+    // Course lesson list — click to switch featured panel
+    const courseLessons = [
+      { num: '01', label: 'Start Here - Lesson 1', title: 'The 4 Pillars',        desc: 'There are 4 Key Pillars that support your kingdom. Learn how to go all out without losing balance in your life. This is the foundation for everything that follows at The Refinery.' },
+      { num: '02', label: 'Lesson 2',              title: 'Capacity',             desc: 'What is your Capacity? Learn how to expand your capacity and develop the mentality to push through barriers.' },
+      { num: '03', label: 'Lesson 3',              title: 'Habits',               desc: 'Forming the correct habits will help shape the direction of your life. Learn how to set up and develop habits that will define you.' },
+      { num: '04', label: 'Lesson 4',              title: 'Kingdom Wealth',       desc: 'Understand the principles of building wealth aligned with your kingdom values and vision.' },
+      { num: '05', label: 'Lesson 5',              title: '6 Keys',               desc: 'The six fundamental keys that unlock your potential and accelerate your growth as a man and leader.' },
+      { num: '06', label: 'Lesson 6',              title: 'The 2 Day CEO',        desc: 'Learn how to operate at the highest level and run your business and life with precision and purpose.' },
+      { num: '07', label: 'Lesson 7',              title: 'Journaling',           desc: 'Journaling is one of the most powerful tools a king can use. Learn the RUK method for daily reflection and clarity.' },
+      { num: '08', label: 'Lesson 8',              title: 'RUK Pillar of Faith',  desc: 'Faith is the foundation everything is built on. Learn how to strengthen and actively live out your faith as a king.' },
+      { num: '09', label: 'Lesson 9',              title: 'RUK Pillar of Family', desc: 'Your family is your kingdom. Learn how to lead your household with strength, love, and intentionality.' },
+      { num: '10', label: 'Lesson 10',             title: 'RUK Pillar of Fitness',desc: 'Your body is the vessel for your purpose. Learn how discipline in fitness translates to every area of life.' },
+      { num: '11', label: 'Lesson 11',             title: 'RUK Pillar of Finance',desc: 'Money is a tool. Learn the RUK framework for financial stewardship, building generational wealth and freedom.' },
+    ];
+
+    let currentLessonIndex = 0;
+
+    function selectLesson(index) {
+      currentLessonIndex = index;
+      const lesson = courseLessons[index];
+      document.querySelectorAll('.course-list-item').forEach(it => it.classList.toggle('active', parseInt(it.dataset.index, 10) === index));
+      document.getElementById('featNum').textContent    = lesson.num;
+      document.getElementById('featLabel').textContent  = lesson.label;
+      document.getElementById('featTitle').textContent  = lesson.title;
+      document.getElementById('featDesc').textContent   = lesson.desc;
+      document.getElementById('navCurrent').textContent = lesson.num;
+      document.getElementById('coursePrev').disabled = index === 0;
+      document.getElementById('courseNext').disabled = index === courseLessons.length - 1;
+      // Scroll active item into view
+      const activeItem = document.querySelector('.course-list-item.active');
+      if (activeItem) activeItem.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.course-list-item').forEach(item => {
+      item.addEventListener('click', () => selectLesson(parseInt(item.dataset.index, 10)));
+    });
+
+    document.getElementById('coursePrev').addEventListener('click', () => {
+      if (currentLessonIndex > 0) selectLesson(currentLessonIndex - 1);
+    });
+    document.getElementById('courseNext').addEventListener('click', () => {
+      if (currentLessonIndex < courseLessons.length - 1) selectLesson(currentLessonIndex + 1);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navbar-links');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    // Close on link click
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
+
+    // FAQ Accordion
+    document.querySelectorAll('.faq-question').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const isOpen = item.classList.contains('open');
+        document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      });
+    });
+
+    // Navbar shrink on scroll
+    const navbar = document.querySelector('.navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('navbar--scrolled', window.scrollY > 60);
+    }, { passive: true });
+
+    // Scroll reveal
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Event Countdown Timer — SET YOUR EVENT DATE HERE
+    const RUK_EVENT_DATE = new Date('2026-09-26T09:00:00');
+
+    function updateCountdown() {
+      const diff = RUK_EVENT_DATE - new Date();
+      const els = { days: 'cd-days', hours: 'cd-hours', mins: 'cd-mins', secs: 'cd-secs' };
+      if (diff <= 0) {
+        Object.values(els).forEach(id => { document.getElementById(id).textContent = '00'; });
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('cd-days').textContent  = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent  = String(m).padStart(2, '0');
+      document.getElementById('cd-secs').textContent  = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
+
+
+

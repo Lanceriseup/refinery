@@ -1,0 +1,10 @@
+# Design/prototype option files
+*-options.html
+hero-bento.html
+welcome-v2.html
+welcome-wow.html
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
