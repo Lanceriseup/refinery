@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Groundwork Series | Rise Up Kings</title>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://player.vimeo.com/api/player.js"></script>
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{--gold:#c9a44a;--gold-light:#dfc078;--gold-dark:#a07830;--navy:#0a0a0a;--navy-mid:#141414;--navy-light:#1e1e1e;--white:#FFFFFF;--off-white:#f7f5f0;--gray:#888888;--green:#3a8a5c;--green-light:#4db377}
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--navy);color:var(--white);overflow-x:hidden}
+    h1,h2,h3,h4{font-family:'Oswald',sans-serif;letter-spacing:.02em}
+
+    /* NAVBAR */
+    .navbar{position:sticky;top:0;z-index:1000;background:var(--navy);height:88px;display:flex;align-items:center;padding:0 3rem;border-bottom:1px solid rgba(201,164,74,.15);overflow:hidden;transition:height .3s ease,box-shadow .3s ease}
+    .navbar--scrolled{height:58px;border-bottom-color:rgba(201,164,74,.25);box-shadow:0 4px 24px rgba(0,0,0,.5)}
+    .navbar--scrolled .navbar-logo img{height:34px}
+    .navbar--scrolled .navbar-logo-text{font-size:.92rem}
+    .navbar--scrolled .navbar-logo-sub{font-size:.56rem}
+    .navbar::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(-55deg,transparent,transparent 12px,rgba(255,255,255,.012) 12px,rgba(255,255,255,.012) 13px);pointer-events:none}
+    .navbar::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(180deg,transparent,var(--gold),transparent)}
+    .navbar-corner-tr{position:absolute;top:8px;right:8px;width:14px;height:14px;border-top:1.5px solid rgba(201,164,74,.4);border-right:1.5px solid rgba(201,164,74,.4);pointer-events:none}
+    .navbar-corner-bl{position:absolute;bottom:8px;left:8px;width:14px;height:14px;border-bottom:1.5px solid rgba(201,164,74,.2);border-left:1.5px solid rgba(201,164,74,.2);pointer-events:none}
+    .navbar-logo{display:flex;align-items:center;gap:1rem;text-decoration:none;flex-shrink:0;position:relative}
+    .navbar-logo img{height:48px;width:auto;transition:height .3s ease}
+    .navbar-logo-text{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:700;color:var(--white);letter-spacing:.15em;text-transform:uppercase;line-height:1.2;transition:font-size .3s ease}
+    .navbar-logo-sub{font-family:'Inter',sans-serif;font-size:.62rem;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+    .navbar-divider{width:1px;height:36px;background:linear-gradient(180deg,transparent,rgba(201,164,74,.5),transparent);margin:0 2rem;flex-shrink:0}
+    .navbar-links{display:flex;align-items:center;gap:2rem;list-style:none;flex:1;position:relative}
+    .navbar-links a{font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color .2s}
+    .navbar-links a:hover{color:var(--white)}
+    .navbar-links li:last-child{margin-left:auto}
+    .navbar-links .btn-nav{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald',sans-serif;font-size:.82rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:.6rem 1.6rem;border-radius:50px;transition:background .25s,color .25s,transform .15s,box-shadow .25s}
+    .navbar-links .btn-nav:hover{background:var(--navy);color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 4px 20px rgba(201,164,74,.2);transform:scale(1.03)}
+    .navbar-hamburger{display:none;flex-direction:column;justify-content:center;gap:5px;margin-left:auto;background:none;border:none;cursor:pointer;padding:6px;z-index:10;position:relative}
+    .navbar-hamburger span{display:block;width:24px;height:2px;background:var(--gold);border-radius:2px;transition:transform .3s ease,opacity .2s ease,width .3s ease;transform-origin:center}
+    .navbar-hamburger span:nth-child(2){width:16px}
+    .navbar-hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);width:24px}
+    .navbar-hamburger.open span:nth-child(2){opacity:0}
+    .navbar-hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+    /* APP SHELL */
+    .app-shell{display:flex;align-items:flex-start}
+
+    /* LEFT NAV */
+    .app-nav{width:310px;flex-shrink:0;background:#050505;border:1px solid rgba(201,164,74,.22);border-top:3px solid var(--gold);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;position:sticky;top:100px;height:calc(100vh - 120px);margin:1.25rem 0 1.25rem 1.25rem;box-shadow:0 20px 60px rgba(0,0,0,.8)}
+    .nav-head{padding:1.5rem;border-bottom:1px solid rgba(201,164,74,.1);flex-shrink:0;background:linear-gradient(180deg,rgba(201,164,74,.06) 0%,transparent 100%)}
+    .nav-eyebrow{font-size:.56rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.35rem;opacity:.7}
+    .nav-series-title{font-family:'Oswald',sans-serif;font-size:1.05rem;font-weight:700;text-transform:uppercase;color:var(--white);margin-bottom:1.25rem;letter-spacing:.06em}
+    .nav-ring-wrap{display:flex;align-items:center;gap:1rem}
+    .nav-ring{position:relative;width:58px;height:58px;flex-shrink:0}
+    .nav-ring svg{transform:rotate(-90deg)}
+    .ring-bg{stroke:rgba(255,255,255,.08);fill:none;stroke-width:5}
+    .ring-fill{stroke:var(--gold);fill:none;stroke-width:5;stroke-linecap:butt;transition:stroke-dashoffset .6s ease}
+    .ring-label{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+    .ring-num{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;color:var(--gold);line-height:1}
+    .ring-of{font-size:.44rem;letter-spacing:.12em;color:rgba(255,255,255,.25)}
+    .nav-progress-label{font-size:.7rem;color:rgba(255,255,255,.4);line-height:1.55}
+    .nav-progress-label strong{color:var(--white);font-weight:700}
+    .nav-lessons{flex:1;overflow-y:auto;scrollbar-width:thin;scrollbar-color:rgba(201,164,74,.2) transparent}
+    .nav-lessons::-webkit-scrollbar{width:3px}
+    .nav-lessons::-webkit-scrollbar-thumb{background:rgba(201,164,74,.2);border-radius:2px}
+    .nav-item{display:flex;align-items:center;gap:.8rem;padding:.9rem 1.4rem;cursor:pointer;border-left:3px solid transparent;transition:background .15s,border-color .15s;position:relative}
+    .nav-item:hover{background:rgba(255,255,255,.04)}
+    .nav-item.active{background:rgba(201,164,74,.08);border-left-color:var(--gold)}
+    .nav-item.done{border-left-color:var(--green)}
+    .ni-num{font-family:'Oswald',sans-serif;font-size:1rem;font-weight:700;color:rgba(255,255,255,.12);min-width:2rem;flex-shrink:0;transition:color .2s;letter-spacing:-.02em}
+    .nav-item.active .ni-num{color:var(--gold)}
+    .nav-item.done .ni-num{color:rgba(58,138,92,.4)}
+    .ni-name{font-size:.78rem;font-weight:600;color:rgba(255,255,255,.38);flex:1;transition:color .2s;letter-spacing:.03em;text-transform:uppercase}
+    .nav-item.active .ni-name{color:var(--white)}
+    .ni-dot{width:14px;height:14px;border-radius:2px;border:1.5px solid rgba(255,255,255,.1);flex-shrink:0;display:flex;align-items:center;justify-content:center}
+    .nav-item.done .ni-dot{border-color:var(--green);background:var(--green);border-radius:2px}
+    .ni-dot svg{width:7px;height:7px;stroke:white;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:0}
+    .nav-item.done .ni-dot svg{opacity:1}
+
+    /* MAIN CONTENT */
+    .app-main{flex:1;background:var(--navy)}
+    .lesson-view{padding:3rem 3.5rem;display:flex;flex-direction:column;gap:2rem}
+    .lv-breadcrumb{font-size:.58rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.18)}
+    .lv-breadcrumb span{color:var(--gold)}
+    .lv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:2rem}
+    .lv-num{font-family:'Oswald',sans-serif;font-size:6rem;font-weight:700;line-height:.8;color:rgba(201,164,74,.15);letter-spacing:-.04em;flex-shrink:0}
+    .lv-info{flex:1}
+    .lv-eyebrow{font-size:.58rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:.5rem}
+    .lv-title{font-family:'Oswald',sans-serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:700;text-transform:uppercase;color:var(--white);line-height:.92;margin-bottom:.75rem;letter-spacing:.01em}
+    .lv-meta{display:flex;gap:1.25rem;flex-wrap:wrap}
+    .lv-badge{display:inline-flex;align-items:center;gap:.45rem;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.3)}
+    .lv-badge svg{width:12px;height:12px;stroke:rgba(201,164,74,.55);fill:none;stroke-width:2;stroke-linecap:round}
+    .lv-video-wrap{border-radius:8px;overflow:hidden;border:2px solid rgba(201,164,74,.15)}
+    .lv-actions-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+    .lv-actions-title{font-family:'Oswald',sans-serif;font-size:.7rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.28)}
+    .lv-actions-count{font-size:.64rem;color:rgba(255,255,255,.22);letter-spacing:.12em}
+    .action-list{display:flex;flex-direction:column;gap:.85rem}
+    .action-item{display:flex;align-items:flex-start;gap:.9rem;padding:1rem 1.25rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:6px;transition:background .15s,border-color .15s}
+    .action-item:hover{background:rgba(255,255,255,.055)}
+    .action-item.done{background:rgba(58,138,92,.04);border-color:rgba(58,138,92,.18)}
+    .action-cb{width:22px;height:22px;border-radius:3px;flex-shrink:0;margin-top:1px;border:2px solid rgba(255,255,255,.14);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s}
+    .action-cb:hover{border-color:rgba(201,164,74,.55);background:rgba(201,164,74,.07)}
+    .action-cb.checked{border-color:var(--green);background:var(--green)}
+    .action-cb svg{width:11px;height:11px;stroke:white;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:opacity .15s}
+    .action-cb.checked svg{opacity:1}
+    .action-label{font-size:.875rem;font-weight:500;color:rgba(255,255,255,.65);line-height:1.55}
+    .action-item.done .action-label{color:rgba(255,255,255,.22);text-decoration:line-through;text-decoration-color:rgba(255,255,255,.1)}
+    .action-btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald',sans-serif;font-size:.65rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--navy);background:var(--gold);border:none;cursor:pointer;padding:.5rem 1.1rem;border-radius:3px;margin-top:.55rem;transition:background .15s,box-shadow .15s;box-shadow:0 2px 10px rgba(201,164,74,.3)}
+    .action-btn:hover{background:var(--gold-light);box-shadow:0 4px 18px rgba(201,164,74,.45)}
+    .action-btn.completed-btn{background:rgba(58,138,92,.15);color:var(--green-light);border:1px solid rgba(58,138,92,.25);cursor:default;box-shadow:none}
+    .action-btn svg{width:10px;height:10px;stroke:currentColor;fill:none;stroke-width:2.2}
+    .action-reflect{font-size:.8rem;font-style:italic;color:rgba(201,164,74,.6);line-height:1.65;border-left:2px solid rgba(201,164,74,.3);padding-left:.7rem;margin-top:.4rem}
+    .action-pillar{font-size:.78rem;color:rgba(255,255,255,.3);line-height:1.6;margin-top:.35rem}
+    .lv-nav-btns{display:flex;align-items:center;justify-content:space-between;padding:1.5rem 0;border-top:1px solid rgba(201,164,74,.1);margin-top:.5rem}
+    .lv-btn{display:inline-flex;align-items:center;gap:.5rem;font-family:'Oswald',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:.65rem 1.35rem;border-radius:3px;cursor:pointer;border:none;transition:all .2s}
+    .lv-btn-prev{background:rgba(255,255,255,.05);color:rgba(255,255,255,.35);border:1px solid rgba(255,255,255,.07)}
+    .lv-btn-prev:hover{background:rgba(255,255,255,.09);color:var(--white)}
+    .lv-btn-prev:disabled{opacity:.2;cursor:default;pointer-events:none}
+    .lv-btn-next{background:var(--gold);color:var(--navy)}
+    .lv-btn-next:hover{background:var(--gold-light)}
+    .lv-btn svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round}
+    .lv-complete-banner{display:none;align-items:center;gap:1rem;background:rgba(58,138,92,.08);border:1px solid rgba(58,138,92,.22);border-left:3px solid var(--green);border-radius:6px;padding:1rem 1.25rem}
+    .lv-complete-banner.show{display:flex}
+    .lv-complete-banner svg{width:20px;height:20px;stroke:var(--green);fill:none;stroke-width:2.5;stroke-linecap:round;flex-shrink:0}
+    .lv-complete-banner p{font-size:.8rem;color:rgba(255,255,255,.5);line-height:1.5}
+    .lv-complete-banner strong{color:var(--green-light)}
+
+    /* MODAL */
+    .modal-overlay{display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.82);backdrop-filter:blur(6px);align-items:center;justify-content:center;padding:1.5rem}
+    .modal-overlay.open{display:flex}
+    .modal-box{background:var(--white);border-radius:8px;box-shadow:0 40px 120px rgba(0,0,0,.7);width:100%;max-width:540px;overflow:hidden;max-height:92vh;display:flex;flex-direction:column}
+    .modal-top{background:#050505;padding:1.75rem 2rem 1.5rem;position:relative;overflow:hidden;flex-shrink:0}
+    .modal-top::after{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold)}
+    .modal-lesson-num{font-family:'Oswald',sans-serif;font-size:.58rem;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:rgba(201,164,74,.6);margin-bottom:.25rem;position:relative}
+    .modal-title{font-family:'Oswald',sans-serif;font-size:1.35rem;font-weight:700;text-transform:uppercase;color:var(--white);position:relative}
+    .modal-close{position:absolute;top:1rem;right:1rem;width:30px;height:30px;border:none;background:rgba(255,255,255,.08);border-radius:3px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s;z-index:5}
+    .modal-close:hover{background:rgba(255,255,255,.16)}
+    .modal-close svg{width:13px;height:13px;stroke:rgba(255,255,255,.7);fill:none;stroke-width:2.5;stroke-linecap:round}
+    .modal-body{padding:1.75rem 2rem;overflow-y:auto}
+    .modal-field{margin-bottom:1.1rem}
+    .modal-label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:rgba(0,0,0,.45);margin-bottom:.4rem}
+    .modal-input,.modal-textarea,.modal-select{width:100%;padding:.65rem .9rem;border:2px solid rgba(0,0,0,.1);border-radius:4px;font-family:'Inter',sans-serif;font-size:.875rem;color:#0a0a0a;background:var(--off-white);outline:none;resize:vertical;transition:border-color .15s,background .15s}
+    .modal-input:focus,.modal-textarea:focus,.modal-select:focus{border-color:var(--gold);background:white}
+    .modal-textarea{min-height:90px}
+    .modal-submit{width:100%;font-family:'Oswald',sans-serif;font-size:.85rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#0a0a0a;background:var(--gold);border:none;padding:.85rem 1.5rem;border-radius:4px;cursor:pointer;transition:background .15s;margin-top:.25rem}
+    .modal-submit:hover{background:var(--gold-light)}
+    .modal-success{display:none;flex-direction:column;align-items:center;padding:2.5rem 2rem;text-align:center}
+    .modal-success.show{display:flex}
+    .modal-success-icon{width:56px;height:56px;border-radius:4px;background:rgba(58,138,92,.08);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;margin-bottom:1rem}
+    .modal-success-icon svg{width:22px;height:22px;stroke:var(--green);fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+    .modal-success h3{font-family:'Oswald',sans-serif;font-size:1.25rem;font-weight:700;text-transform:uppercase;color:#0a0a0a;margin-bottom:.5rem}
+    .modal-success p{font-size:.875rem;color:rgba(0,0,0,.45);line-height:1.65}
+
+    /* FOOTER */
+    footer{background:#0a0a0a;padding:3rem 2rem 2rem;border-top:1px solid rgba(201,164,74,.15)}
+    .footer-inner{max-width:1200px;margin:0 auto}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:3rem;padding-bottom:2.5rem;border-bottom:1px solid rgba(255,255,255,.08);margin-bottom:2rem}
+    .footer-brand p{font-size:.85rem;line-height:1.7;color:var(--gray);margin-top:.75rem;max-width:320px}
+    .footer-brand .logo-text{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;color:var(--white);letter-spacing:.1em;text-transform:uppercase}
+    .footer-brand .logo-text span{color:var(--gold)}
+    .footer-col h4{font-family:'Oswald',sans-serif;font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+    .footer-col ul{list-style:none;padding:0;display:flex;flex-direction:column;gap:.5rem}
+    .footer-col ul a{font-size:.85rem;color:var(--gray);text-decoration:none;transition:color .2s}
+    .footer-col ul a:hover{color:var(--white)}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;font-size:.78rem;color:rgba(255,255,255,.3)}
+    .footer-bottom a{color:rgba(255,255,255,.4);text-decoration:none}
+    .footer-bottom a:hover{color:var(--gold)}
+
+    @media(max-width:900px){
+      .app-nav{display:none}
+      .lesson-view{padding:2rem 1.5rem}
+      .action-btn{letter-spacing:.03em;padding:.45rem .85rem;width:100%;justify-content:center}
+    }
+    @media(max-width:768px){
+      .navbar{height:68px;padding:0 1.5rem;justify-content:space-between}
+      .navbar-divider{display:none}
+      .navbar-hamburger{display:flex}
+      .navbar-links{position:fixed;top:68px;left:0;right:0;background:var(--navy);border-top:1px solid rgba(201,164,74,.15);border-bottom:3px solid var(--gold);flex-direction:column;align-items:flex-start;gap:0;padding:0;max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s ease,top .3s ease;z-index:999}
+      .navbar-links.open{max-height:400px;padding:.5rem 0}
+      .navbar-links li{width:100%}
+      .navbar-links li:last-child{margin-left:0}
+      .navbar-links a{display:block;padding:.9rem 1.5rem;font-size:.85rem;border-bottom:1px solid rgba(255,255,255,.05);color:rgba(255,255,255,.7)}
+      .navbar-links a:hover{background:rgba(201,164,74,.06);color:var(--white)}
+      .navbar-links .btn-nav{margin:.75rem 1.5rem;border-radius:50px;justify-content:center;width:calc(100% - 3rem)}
+      .navbar-logo-text{font-size:.95rem}
+      .navbar-logo-sub{font-size:.58rem}
+      .navbar-logo img{height:38px}
+      .navbar-corner-tr,.navbar-corner-bl{display:none}
+      .navbar--scrolled{height:50px}
+      .navbar--scrolled .navbar-links{top:50px}
+      .navbar--scrolled .navbar-logo img{height:28px}
+      footer{padding:2.5rem 1.25rem 1.75rem}
+      .footer-top{grid-template-columns:1fr;gap:1.75rem}
+      .footer-brand{text-align:center}
+      .footer-brand p{max-width:none}
+      .footer-col{text-align:center}
+      .footer-col ul{align-items:center}
+      .footer-bottom{flex-direction:column;gap:.5rem;text-align:center}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="navbar-corner-tr"></div>
+    <div class="navbar-corner-bl"></div>
+    <a href="index.html" class="navbar-logo">
+      <img src="Assets/RUK LOGO.png" alt="Rise Up Kings" />
+      <div>
+        <div class="navbar-logo-text">Rise Up Kings</div>
+        <div class="navbar-logo-sub">The Refinery</div>
+      </div>
+    </a>
+    <div class="navbar-divider"></div>
+    <button class="navbar-hamburger" id="hamburger" aria-label="Toggle menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="navbar-links" id="navbar-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="#" style="color:var(--gold)">Groundwork Series</a></li>
+      <li>
+        <a href="#" class="btn-nav">
+          <svg width="13" height="13" viewBox="0 0 13 13" fill="none">
+            <circle cx="6.5" cy="6.5" r="5.5" stroke="currentColor" stroke-width="1.3"/>
+            <circle cx="6.5" cy="6.5" r="2" fill="currentColor"/>
+          </svg>
+          Log Out
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <!-- APP SHELL -->
+  <div class="app-shell">
+
+    <!-- LEFT NAV -->
+    <aside class="app-nav">
+      <div class="nav-head">
+        <div class="nav-eyebrow">Required Viewing</div>
+        <div class="nav-series-title">The Groundwork Series</div>
+        <div class="nav-ring-wrap">
+          <div class="nav-ring">
+            <svg width="58" height="58" viewBox="0 0 58 58">
+              <circle class="ring-bg" cx="29" cy="29" r="23"/>
+              <circle class="ring-fill" id="ringFill" cx="29" cy="29" r="23" stroke-dasharray="144.51" stroke-dashoffset="144.51"/>
+            </svg>
+            <div class="ring-label">
+              <span class="ring-num" id="ringNum">0</span>
+              <span class="ring-of">/ 11</span>
+            </div>
+          </div>
+          <div class="nav-progress-label" id="navProgressLabel"><strong>0 of 11</strong><br>lessons complete</div>
+        </div>
+      </div>
+      <div class="nav-lessons" id="navLessons"></div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="app-main">
+      <div class="lesson-view" id="lessonView"></div>
+    </main>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="logo-text">Rise Up <span>Kings</span></div>
+          <p>Helping men of faith build lives of Liberty, Abundance, and Purpose through the Refinery experience and ongoing brotherhood.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigation</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="groundwork-series.html">Groundwork Series</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">Contact Us</a></li>
+            <li><a href="#">About Us</a></li>
+            <li><a href="mailto:support@riseupkings.com">support@riseupkings.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 <strong>RISEUPKINGS</strong> - All Rights Reserved</span>
+        <a href="#">Contact Us</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODALS -->
+  <div class="modal-overlay" id="modal-0"><div class="modal-box">
+    <div class="modal-top"><button class="modal-close" onclick="closeModal(0)"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button><div class="modal-lesson-num">Lesson 01 — The 4 Pillars</div><div class="modal-title">Lesson Reflection</div></div>
+    <div class="modal-body" id="modal-0-body"><form onsubmit="submitModal(event,0)"><div class="modal-field"><label class="modal-label">Which pillar is most out of balance right now?</label><select class="modal-select" required><option value="">Select a pillar...</option><option>Faith</option><option>Family</option><option>Fitness</option><option>Finance</option></select></div><div class="modal-field"><label class="modal-label">What does "going all out" look like in that pillar?</label><textarea class="modal-textarea" placeholder="Write your honest reflection..." required></textarea></div><div class="modal-field"><label class="modal-label">One action you will take this week</label><input class="modal-input" type="text" placeholder="e.g. Wake up 30 min earlier to pray" required /></div><button class="modal-submit" type="submit">Submit &amp; Mark Complete</button></form></div>
+    <div class="modal-success" id="modal-0-success"><div class="modal-success-icon"><svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg></div><h3>Lesson 01 Complete!</h3><p>Your reflection has been recorded.</p></div>
+  </div></div>
+
+  <div class="modal-overlay" id="modal-2"><div class="modal-box">
+    <div class="modal-top"><button class="modal-close" onclick="closeModal(2)"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button><div class="modal-lesson-num">Lesson 03 — Habits</div><div class="modal-title">Habits Commitment</div></div>
+    <div class="modal-body" id="modal-2-body"><form onsubmit="submitModal(event,2)"><div class="modal-field"><label class="modal-label">One habit to BUILD</label><input class="modal-input" type="text" placeholder="e.g. 20 min morning workout before checking phone" required /></div><div class="modal-field"><label class="modal-label">One habit to BREAK</label><input class="modal-input" type="text" placeholder="e.g. Scrolling social media after 9pm" required /></div><div class="modal-field"><label class="modal-label">How will you track and stay accountable?</label><textarea class="modal-textarea" placeholder="Who holds you accountable? What system?" required></textarea></div><button class="modal-submit" type="submit">Submit &amp; Mark Complete</button></form></div>
+    <div class="modal-success" id="modal-2-success"><div class="modal-success-icon"><svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg></div><h3>Lesson 03 Complete!</h3><p>Habits commitment locked in.</p></div>
+  </div></div>
+
+  <div class="modal-overlay" id="modal-3"><div class="modal-box">
+    <div class="modal-top"><button class="modal-close" onclick="closeModal(3)"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button><div class="modal-lesson-num">Lesson 04 — Kingdom Wealth</div><div class="modal-title">Wealth Assessment</div></div>
+    <div class="modal-body" id="modal-3-body"><form onsubmit="submitModal(event,3)"><div class="modal-field"><label class="modal-label">What does Kingdom Wealth mean to you?</label><textarea class="modal-textarea" placeholder="Describe your vision of wealth aligned with your values..." required></textarea></div><div class="modal-field"><label class="modal-label">Your #1 financial goal for the next 12 months</label><input class="modal-input" type="text" placeholder="e.g. Pay off $20k in debt" required /></div><div class="modal-field"><label class="modal-label">One financial belief you need to change</label><input class="modal-input" type="text" placeholder="e.g. I'll never have enough" required /></div><button class="modal-submit" type="submit">Submit &amp; Mark Complete</button></form></div>
+    <div class="modal-success" id="modal-3-success"><div class="modal-success-icon"><svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg></div><h3>Lesson 04 Complete!</h3><p>Your kingdom is being built.</p></div>
+  </div></div>
+
+  <div class="modal-overlay" id="modal-4"><div class="modal-box">
+    <div class="modal-top"><button class="modal-close" onclick="closeModal(4)"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button><div class="modal-lesson-num">Lesson 05 — 6 Keys</div><div class="modal-title">6 Keys Reflection</div></div>
+    <div class="modal-body" id="modal-4-body"><form onsubmit="submitModal(event,4)"><div class="modal-field"><label class="modal-label">Which key resonated most?</label><select class="modal-select" required><option value="">Select one...</option><option>Key 1 — Vision</option><option>Key 2 — Identity</option><option>Key 3 — Discipline</option><option>Key 4 — Community</option><option>Key 5 — Faith</option><option>Key 6 — Legacy</option></select></div><div class="modal-field"><label class="modal-label">Biggest area of weakness?</label><select class="modal-select" required><option value="">Select one...</option><option>Key 1 — Vision</option><option>Key 2 — Identity</option><option>Key 3 — Discipline</option><option>Key 4 — Community</option><option>Key 5 — Faith</option><option>Key 6 — Legacy</option></select></div><div class="modal-field"><label class="modal-label">One step to strengthen that key</label><textarea class="modal-textarea" placeholder="Be specific..." required></textarea></div><button class="modal-submit" type="submit">Submit &amp; Mark Complete</button></form></div>
+    <div class="modal-success" id="modal-4-success"><div class="modal-success-icon"><svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg></div><h3>Lesson 05 Complete!</h3><p>Keep building.</p></div>
+  </div></div>
+
+  <div class="modal-overlay" id="modal-5"><div class="modal-box">
+    <div class="modal-top"><button class="modal-close" onclick="closeModal(5)"><svg viewBox="0 0 14 14"><line x1="1" y1="1" x2="13" y2="13"/><line x1="13" y1="1" x2="1" y2="13"/></svg></button><div class="modal-lesson-num">Lesson 06 — The 2 Day CEO</div><div class="modal-title">CEO Planning Form</div></div>
+    <div class="modal-body" id="modal-5-body"><form onsubmit="submitModal(event,5)"><div class="modal-field"><label class="modal-label">Which 2 days will be your CEO days?</label><input class="modal-input" type="text" placeholder="e.g. Monday + Thursday" required /></div><div class="modal-field"><label class="modal-label">Top 3 priorities for those days</label><textarea class="modal-textarea" placeholder="1. &#10;2. &#10;3." required></textarea></div><div class="modal-field"><label class="modal-label">Distractions you will eliminate</label><input class="modal-input" type="text" placeholder="e.g. Phone notifications, social media" required /></div><button class="modal-submit" type="submit">Submit &amp; Mark Complete</button></form></div>
+    <div class="modal-success" id="modal-5-success"><div class="modal-success-icon"><svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg></div><h3>Lesson 06 Complete!</h3><p>Protect that time like a king.</p></div>
+  </div></div>
+
+  <script>
+    const lessons = [
+      { num:'01', name:'The 4 Pillars',        eyebrow:'Start Here',  dur:'38 min', actions:2, formIdx:0,
+        vimeoSrc:'https://player.vimeo.com/video/524381403?h=3991ab3134&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'02', name:'Capacity',              eyebrow:'Lesson 2',    dur:'24 min', actions:2, formIdx:null,
+        vimeoSrc:'https://player.vimeo.com/video/458216046?h=f57d144d27&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'03', name:'Habits',                eyebrow:'Lesson 3',    dur:'31 min', actions:2, formIdx:2,
+        vimeoSrc:'https://player.vimeo.com/video/459657744?h=8db9028950&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'04', name:'Kingdom Wealth',        eyebrow:'Lesson 4',    dur:'42 min', actions:2, formIdx:3,
+        vimeoSrc:'https://player.vimeo.com/video/459700725?h=192cdb0701&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'05', name:'6 Keys',                eyebrow:'Lesson 5',    dur:'27 min', actions:2, formIdx:4,
+        vimeoSrc:'https://player.vimeo.com/video/458214899?h=eeb19e473c&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'06', name:'The 2 Day CEO',         eyebrow:'Lesson 6',    dur:'35 min', actions:2, formIdx:5,
+        vimeoSrc:'https://player.vimeo.com/video/459656778?h=7d4da5f74a&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'07', name:'Journaling',            eyebrow:'Lesson 7',    dur:'19 min', actions:3, formIdx:null,
+        vimeoSrc:'https://player.vimeo.com/video/458217636?h=de0f8c8d97&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'08', name:'RUK Pillar of Faith',   eyebrow:'Lesson 8',    dur:'44 min', actions:2, formIdx:null,
+        vimeoSrc:'https://player.vimeo.com/video/459701703?h=31d7c80735&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'09', name:'RUK Pillar of Family',  eyebrow:'Lesson 9',    dur:'39 min', actions:2, formIdx:null,
+        vimeoSrc:'https://player.vimeo.com/video/459701950?h=95910259f7&badge=0&autopause=0&player_id=0&app_id=58479' },
+      { num:'10', name:'RUK Pillar of Fitness', eyebrow:'Lesson 10',   dur:'28 min', actions:2, formIdx:null,
+        vimeoSrc:'https://player.vimeo.com/video/459702580?h=996d44a441&badge=0&autopause=0&player_id=0&app_id=58479/embed' },
+      { num:'11', name:'RUK Pillar of Finance', eyebrow:'Lesson 11',   dur:'46 min', actions:2, formIdx:null,
+        vimeoSrc:'https://player.vimeo.com/video/459702301?h=26d20229e2&badge=0&autopause=0&player_id=0&app_id=58479' },
+    ];
+
+    const actionData = [
+      [ {label:'Watch the video'}, {label:'Complete the lesson reflection form', hasForm:0} ],
+      [ {label:'Watch the video'}, {label:'Reflect: "Where in your life are you playing below your level of capacity?"', reflect:true} ],
+      [ {label:'Watch the video'}, {label:'Complete the habits commitment form', hasForm:2} ],
+      [ {label:'Watch the video'}, {label:'Complete the Kingdom Wealth assessment', hasForm:3} ],
+      [ {label:'Watch the video'}, {label:'Complete the 6 Keys reflection form', hasForm:4} ],
+      [ {label:'Watch the video'}, {label:'Complete the 2 Day CEO planning form', hasForm:5} ],
+      [ {label:'Watch the video'}, {label:'Pick a journaling method — paper or digital'}, {label:'Journal on a challenge you are currently facing'} ],
+      [ {label:'Watch the video'}, {label:'Decide 2 activities for the <strong style="color:rgba(255,255,255,.8)">Faith Pillar</strong>', pillar:'Examples: Daily prayer, Bible reading, attending service, devotionals'} ],
+      [ {label:'Watch the video'}, {label:'Decide 2 activities for the <strong style="color:rgba(255,255,255,.8)">Family Pillar</strong>', pillar:'Examples: Date nights, family dinners, reading to kids, marriage devotional'} ],
+      [ {label:'Watch the video'}, {label:'Decide 2 activities for the <strong style="color:rgba(255,255,255,.8)">Fitness Pillar</strong>', pillar:'Examples: Daily workouts, steps per day, sleep target, nutrition tracking'} ],
+      [ {label:'Watch the video'}, {label:'Decide 2 activities for the <strong style="color:rgba(255,255,255,.8)">Finance Pillar</strong>', pillar:'Examples: Monthly budget, savings rate, debt paydown, investment contributions'} ],
+    ];
+
+    const completedActions = {};
+    let currentLesson = 0;
+
+    // Build nav
+    const navLessons = document.getElementById('navLessons');
+    lessons.forEach((l,i)=>{
+      const el = document.createElement('div');
+      el.className = 'nav-item'; el.id = `ni-${i}`;
+      el.innerHTML = `<span class="ni-num">${l.num}</span><span class="ni-name">${l.name}</span><div class="ni-dot"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>`;
+      el.onclick = ()=>selectLesson(i);
+      navLessons.appendChild(el);
+    });
+
+    function renderLesson(idx){
+      const l = lessons[idx];
+      const acts = actionData[idx];
+      const allDone = acts.every((_,ai)=>completedActions[`${idx}-${ai}`]);
+      let actHTML = acts.map((a,ai)=>{
+        const key = `${idx}-${ai}`;
+        const checked = !!completedActions[key];
+        const hasForm = a.hasForm !== undefined;
+        let btnHTML = '';
+        if(hasForm){
+          btnHTML = checked
+            ? `<button class="action-btn completed-btn" disabled><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="2,6 5,9 10,3"/></svg> Submitted</button>`
+            : `<button class="action-btn" onclick="openModal(${a.hasForm})"><svg viewBox="0 0 12 12"><rect x="1" y="2" width="10" height="8" rx="1"/><line x1="3" y1="5" x2="9" y2="5"/><line x1="3" y1="7" x2="7" y2="7"/></svg> Click Here &mdash; Complete the Form &rsaquo;</button>`;
+        }
+        let extraHTML = '';
+        if(a.reflect) extraHTML = `<div class="action-reflect">${a.label.replace('Reflect: ','')}</div>`;
+        if(a.pillar) extraHTML = `<div class="action-pillar">${a.pillar}</div>`;
+        const displayLabel = a.reflect ? 'Reflect on the question:' : a.label;
+        return `<div class="action-item${checked?' done':''}" data-action="${key}">
+          <div class="action-cb${checked?' checked':''}" onclick="toggleAction(this,${idx},${ai})"><svg viewBox="0 0 12 12"><polyline points="2,6 5,9 10,3"/></svg></div>
+          <div><div class="action-label">${displayLabel}</div>${extraHTML}${btnHTML}</div>
+        </div>`;
+      }).join('');
+
+      document.getElementById('lessonView').innerHTML = `
+        <div class="lv-breadcrumb">Groundwork Series &rsaquo; <span>Lesson ${l.num}</span></div>
+        <div class="lv-top">
+          <div class="lv-num">${l.num}</div>
+          <div class="lv-info">
+            <div class="lv-eyebrow">${l.eyebrow}</div>
+            <div class="lv-title">${l.name}</div>
+            <div class="lv-meta">
+              <span class="lv-badge"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="6"/><polyline points="8,5 8,8 10,9"/></svg>${l.dur}</span>
+              <span class="lv-badge"><svg viewBox="0 0 16 16"><polyline points="4,8 7,11 12,5"/></svg>${l.actions} action${l.actions>1?'s':''}</span>
+            </div>
+          </div>
+        </div>
+        <div class="lv-complete-banner${allDone?' show':''}">
+          <svg viewBox="0 0 24 24"><polyline points="4,12 9,17 20,6"/></svg>
+          <p><strong>Lesson ${l.num} complete!</strong> All actions checked off.</p>
+        </div>
+        <div class="lv-video-wrap">
+          <div style="padding:56.25% 0 0 0;position:relative;">
+            <iframe src="${l.vimeoSrc}" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen style="position:absolute;top:0;left:0;width:100%;height:100%;" title="${l.name}"></iframe>
+          </div>
+        </div>
+        <div>
+          <div class="lv-actions-head">
+            <span class="lv-actions-title">Action Items</span>
+            <span class="lv-actions-count">${acts.filter((_,ai)=>completedActions[`${idx}-${ai}`]).length} / ${l.actions} complete</span>
+          </div>
+          <div class="action-list">${actHTML}</div>
+        </div>
+        <div class="lv-nav-btns">
+          <button class="lv-btn lv-btn-prev" onclick="selectLesson(${idx-1})" ${idx===0?'disabled':''}>
+            <svg viewBox="0 0 16 16"><polyline points="10,4 6,8 10,12"/></svg> Previous
+          </button>
+          <button class="lv-btn lv-btn-next" onclick="selectLesson(${idx+1})" ${idx===10?'disabled':''}>
+            Next Lesson <svg viewBox="0 0 16 16"><polyline points="6,4 10,8 6,12"/></svg>
+          </button>
+        </div>`;
+    }
+
+    function selectLesson(idx){
+      if(idx<0||idx>10) return;
+      document.getElementById(`ni-${currentLesson}`)?.classList.remove('active');
+      currentLesson = idx;
+      document.getElementById(`ni-${idx}`).classList.add('active');
+      renderLesson(idx);
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function toggleAction(cb,lessonIdx,actionIdx){
+      cb.classList.toggle('checked');
+      const item = cb.closest('.action-item');
+      const done = cb.classList.contains('checked');
+      item.classList.toggle('done',done);
+      const key=`${lessonIdx}-${actionIdx}`;
+      if(done){completedActions[key]=true;}else{delete completedActions[key];}
+      updateProgress();
+      renderLesson(currentLesson);
+    }
+
+    function updateProgress(){
+      let count=0;
+      lessons.forEach((l,i)=>{
+        const done=actionData[i].every((_,ai)=>completedActions[`${i}-${ai}`]);
+        document.getElementById(`ni-${i}`).classList.toggle('done',done);
+        if(done) count++;
+      });
+      document.getElementById('ringNum').textContent=count;
+      document.getElementById('navProgressLabel').innerHTML=`<strong>${count} of 11</strong><br>lessons complete`;
+      const r=23,circ=2*Math.PI*r;
+      document.getElementById('ringFill').style.strokeDashoffset=circ-(count/11*circ);
+    }
+
+    function openModal(idx){document.getElementById(`modal-${idx}`).classList.add('open');}
+    function closeModal(idx){document.getElementById(`modal-${idx}`).classList.remove('open');}
+    document.querySelectorAll('.modal-overlay').forEach(o=>{o.addEventListener('click',function(e){if(e.target===this)closeModal(parseInt(this.id.replace('modal-','')));});});
+
+    function submitModal(e,lessonIdx){
+      e.preventDefault();
+      document.getElementById(`modal-${lessonIdx}-body`).style.display='none';
+      document.getElementById(`modal-${lessonIdx}-success`).classList.add('show');
+      const key=`${lessonIdx}-1`;
+      completedActions[key]=true;
+      updateProgress();
+      setTimeout(()=>{
+        closeModal(lessonIdx);
+        renderLesson(currentLesson);
+        setTimeout(()=>{
+          const b=document.getElementById(`modal-${lessonIdx}-body`);
+          const s=document.getElementById(`modal-${lessonIdx}-success`);
+          if(b)b.style.display='';if(s)s.classList.remove('show');
+        },350);
+      },2200);
+    }
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('navbar-links');
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', false);
+      });
+    });
+
+    window.addEventListener('scroll',()=>{document.querySelector('.navbar').classList.toggle('navbar--scrolled',window.scrollY>40);},{passive:true});
+    selectLesson(0);
+  </script>
+</body>
+</html>
